@@ -57,7 +57,7 @@ pip install -r requirements.txt
 
 Key dependencies: `torch`, `torchvision`, `diffusers`, `transformers`, `opencv-python`, `Pillow`, `numpy`, `scipy`, `scikit-image`.
 
-Pretrained weights are not distributed in this repository because of their size. Download them from our model release at `<TODO: insert Hugging Face model URL>` and place them under `checkpoints/` with the same layout shown in Section 1, namely `checkpoints/chrm_diff/final.pth`, `checkpoints/chrm_vae/final.pth`, and `checkpoints/biobert_v1.1/`. The four class-prototype files in `checkpoints/chrm_diff/` are small and are included here. If you move the repository, keep the relative paths inside `checkpoints/` unchanged, or pass absolute paths to `ChrmAPI` (see Section 5).
+Pretrained weights are not distributed in this repository because of their size. Download `checkpoints.zip` and `demo_ims.zip` from https://huggingface.co/junwangcongyu/ChrmDiff . Unzip `checkpoints.zip` at the repository root so that it recreates `checkpoints/chrm_diff/final.pth`, `checkpoints/chrm_vae/final.pth`, and `checkpoints/biobert_v1.1/`. Unzip `demo_ims.zip` at the repository root to restore the demo data. If you move the repository, keep the relative paths unchanged, or pass absolute paths to `ChrmAPI` (see Section 5).
 
 ---
 

@@ -17,6 +17,9 @@ checkpoints/*
 checkpoints/chrm_diff/*
 !checkpoints/chrm_diff/prototypes_*.pt
 
+# Release archives uploaded to Hugging Face, not needed in Git
+*.zip
+
 # OS files
 Thumbs.db
 .DS_Store
