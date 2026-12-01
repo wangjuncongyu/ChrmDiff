@@ -1,0 +1,6 @@
+# Normalize line endings in the repository, but keep shell scripts on LF.
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+*.py text eol=lf
+*.md text eol=lf
