@@ -10,11 +10,42 @@ The pretrained model was trained exclusively on normal karyotypes from multiple 
 
 ---
 
+## Quick start: prepare weights and demo data
+
+The pretrained weights and demo images are **not** stored in this Git repository because of their size. Download the two archives from the [ChrmDiff Hugging Face repository](https://huggingface.co/junwangcongyu/ChrmDiff) and unpack them at the repository root before running any example.
+
+| Archive | Content | Direct download |
+|---------|---------|-----------------|
+| `checkpoints.zip` | Pretrained ChrmDiff weights, frozen VAE, BioBERT text encoder, and four class-prototype files | [Download](https://huggingface.co/junwangcongyu/ChrmDiff/resolve/main/checkpoints.zip) |
+| `demo_ims.zip` | Demo chromosome patches, including normal, abnormal, and annotated cases | [Download](https://huggingface.co/junwangcongyu/ChrmDiff/resolve/main/demo_ims.zip) |
+
+After cloning this repository, run:
+
+```bash
+# Download the archives (or use the links above in a browser)
+wget https://huggingface.co/junwangcongyu/ChrmDiff/resolve/main/checkpoints.zip
+wget https://huggingface.co/junwangcongyu/ChrmDiff/resolve/main/demo_ims.zip
+
+# Unpack at the repository root: this recreates checkpoints/ and demo_ims/
+unzip checkpoints.zip
+unzip demo_ims.zip
+
+# Install dependencies and verify the setup
+pip install -r requirements.txt
+python examples/quick_start.py --device cuda
+```
+
+On Windows, extract both archives with File Explorer and run the commands in a terminal. Use `--device cpu` if no GPU is available. If your download tool does not follow redirects, add `?download=true` to each URL.
+
+---
+
 ## 1. Repository structure
+
+Items marked `[download]` come from the two archives in the Quick start section; everything else is in this repository.
 
 ```
 ChrmDiff/
-├── checkpoints/
+├── checkpoints/                         [download] from checkpoints.zip
 │   ├── chrm_diff/
 │   │   ├── final.pth                    # pretrained ChrmDiff weights
 │   │   ├── prototypes_autokary2022.pt   # class prototypes (per center)
@@ -32,7 +63,7 @@ ChrmDiff/
 │   ├── classification.py                # classification examples
 │   ├── anomaly_detection.py             # anomaly detection examples
 │   └── generation.py                    # conditional generation examples
-├── demo_ims/
+├── demo_ims/                            [download] from demo_ims.zip
 │   ├── normal patients/                 # normal karyotype patches
 │   ├── abnormal patients/               # abnormal karyotype patches (ISCN in folder name)
 │   └── abnormal_image_with_annotation/  # annotated abnormal chromosomes (LabelMe JSON)
@@ -57,7 +88,7 @@ pip install -r requirements.txt
 
 Key dependencies: `torch`, `torchvision`, `diffusers`, `transformers`, `opencv-python`, `Pillow`, `numpy`, `scipy`, `scikit-image`.
 
-Pretrained weights are not distributed in this repository because of their size. Download them from our model release at `<TODO: insert Hugging Face model URL>` and place them under `checkpoints/` with the same layout shown in Section 1, namely `checkpoints/chrm_diff/final.pth`, `checkpoints/chrm_vae/final.pth`, and `checkpoints/biobert_v1.1/`. The four class-prototype files in `checkpoints/chrm_diff/` are small and are included here. If you move the repository, keep the relative paths inside `checkpoints/` unchanged, or pass absolute paths to `ChrmAPI` (see Section 5).
+Complete the [Quick start](#quick-start-prepare-weights-and-demo-data) step first to place `checkpoints/` and `demo_ims/` at the repository root. Keep their relative paths unchanged, or pass absolute paths to `ChrmAPI` (see Section 5).
 
 ---
 
