@@ -228,7 +228,7 @@ api = ChrmAPI(
 api.set_prototypes("checkpoints/chrm_diff/prototypes_renji.pt")
 ```
 
-Four prototype files are provided, one per center. Use the one matching your data distribution, or average several of them for a more generic prototype set.
+Four prototype files, one per center, are included in `checkpoints.zip` from the Quick start section. Use the one matching your data distribution, or average several of them for a more generic prototype set.
 
 ### 5.1 Chromosome classification
 
